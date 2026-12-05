@@ -16,6 +16,7 @@ If you are looking for **overlays for Pika Network**, Cutie is an internal stats
 ## Supported Clients (1.8.9)
 Cutie is built for **Minecraft 1.8.9** and natively supports:  
 
+- <img src="https://www.google.com/s2/favicons?domain=polyfrost.org&sz=16" width="16" height="16"/> **OneClient**
 - <img src="https://www.google.com/s2/favicons?domain=minecraft.net&sz=16" width="16" height="16"/> **Vanilla**
 - <img src="https://www.google.com/s2/favicons?domain=minecraftforge.net&sz=16" width="16" height="16"/> **Forge**
 - <img src="https://www.google.com/s2/favicons?domain=lunarclient.com&sz=16" width="16" height="16"/> **Lunar Client** (OptiFine & Forge)
