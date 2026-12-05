@@ -1,3 +1,4 @@
+#include <hilol>
 #include "denickModule.h"
 #include "tabListModule.h"
 
