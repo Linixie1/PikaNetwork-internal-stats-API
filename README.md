@@ -31,45 +31,44 @@ Cutie is built for **Minecraft 1.8.9** and natively supports:
 
 ## Setup & Loading Options
 
-You can load Cutie using the standalone loader executable or inject the DLL manually using your own injector.
+You can load Cutie with the standalone loader or inject the DLL yourself using your own injector.
 
 ### Option 1: Standalone Loader (Recommended)
-1. Download and extract `ExtractMe.zip` from the latest release.
-2. Keep all of the files together in the same folder.
-3. **Before running the loader, exclude the Cutie folder from Windows Defender.** You can either:
-   - Run `Exclude_this_folder.bat` if you only want the Defender exclusion, or
-   - Run `Set_startup_process.bat` if you also want Cutie to start automatically with Windows.
-4. Launch `cutie-loader.exe` and your Minecraft client. It doesn't matter which order you open them in, the loader will wait in the background until MC is running.
-5. The loader will automatically unpack the internal DLL and inject my in-game overlay.
+1. Download `cutie-loader.exe` from the latest release.
+2. Put `cutie-loader.exe` in its own folder.
+3. Run `cutie-loader.exe`. It will automatically download the latest `cutie.dll` and wait in the background for Minecraft.
+4. Start Minecraft 1.8.9 normally. It doesn't matter which order you open them in.
 
-*Note: You don't need to be in a world to inject, and you can do whatever you want in-game while waiting. Keeping the loader open after injection is not needed. If the stats don't inject in tab list while using a supported client, consider checking your JDK, its tested on JDK 8 and 17.*
-
-If you use `Set_startup_process.bat`, the loader will start automatically with Windows, so you won't need to manually open it every time. If you only use `Exclude_this_folder.bat`, you will have to start the loader yourself.
+*Note: You don't need to be in a world to inject, and you can close the loader once it finishes injecting. If stats don't show up in the tab list on a supported client, check your Java runtime. It's tested on JDK 8, 17, and 25, so anything using a standard HotSpot JVM should work fine.*
 
 ### Option 2: Manual DLL Injection
-1. Download `cutie.dll` from the release assets.
-2. Inject `cutie.dll` into your game process using any standard 64-bit injector (e.g., Process Hacker).
+1. Download `cutie.dll` from the latest release assets.
+2. Inject `cutie.dll` into your Minecraft process using any standard 64-bit injector (like Process Hacker or System Informer).
 
 ---
 
 ## Antivirus False Positives
 
-Because the loader reads game memory and injects code into Minecraft, **Windows Defender or other antivirus software might falsely flag `cutie-loader.exe` and delete it.** 
+Because `cutie-loader.exe` injects a DLL into Minecraft's memory and isn't signed, Windows Defender or other antivirus software might flag or delete it.
 
-*Note: Fully turning off your antivirus is NOT recommended and completely unnecessary. Only exclude the specific folder you put the loader in.*
+*Note: Don't turn off your antivirus completely. If it gets blocked, only exclude the folder you put Cutie in.*
 
-**Quick Fix for Windows Defender:**
-1. Extract `ExtractMe.zip` and keep the files together in one folder.
-2. Run `Exclude_this_folder.bat`, or run `Set_startup_process.bat` if you also want startup enabled.
-3. Approve the prompt when asked.
+**If Windows Defender flags it, add a folder exclusion:**
+1. Open **Windows Security** > **Virus & threat protection**.
+2. Under **Virus & threat protection settings**, click **Manage settings**.
+3. Scroll down to **Exclusions** and click **Add or remove exclusions**.
+4. Click **Add an exclusion** > **Folder**, then pick the folder where you put `cutie-loader.exe`.
 
-The folder should be excluded **before running `cutie-loader.exe`**.
+---
 
-## Logs & Troubleshooting
+## Troubleshooting
 
-If you run into injection issues, crashes, or rendering bugs with the stats overlay:
-- **Loader Logs**: Saved in the folder where `cutie-loader.exe` was executed.
-- **DLL Logs**: Saved at `%userprofile%\.cutie\log.txt`.
+Cutie should work out of the box on any supported 1.8.9 client. If it doesn't inject or you run into crashes or rendering issues:
+- Make sure you're running one of the supported 1.8.9 clients listed above.
+- Check that Windows Defender or your antivirus didn't block or delete `cutie-loader.exe` or `cutie.dll`.
+- Make sure your client is using a standard HotSpot JVM (tested on JDK 8, 17, and 25).
+
+If it still acts up on a supported setup, reach out on Discord (`linixie.`).
 
 ---
 
@@ -110,7 +109,7 @@ Nothing in this notice grants permission to use Cutie or Denicker on a server or
 ---
 
 ## Support
-For bugs, compliments or questions, reach out on Discord: `linixie.`
+For compliments or questions, reach out on Discord: `linixie.`
 
 ---
 
